@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omikron-World · le remake libre d'Omikron: The Nomad Soul</title>
+  <meta name="description" content="Omikron-World est un remake de fans, libre et open source, d'Omikron: The Nomad Soul (1999). Réécrit avec le moteur Godot, pensé pour le multijoueur en ligne, avec des PNJ pilotables par LLM et le style low-poly d'origine. Gratuit.">
+  <link rel="canonical" href="https://de-seingalt.github.io/omikron-world-project/">
+  <meta name="theme-color" content="#0a0a08">
+  <link rel="icon" href="assets/img/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Omikron-World">
+  <meta property="og:url" content="https://de-seingalt.github.io/omikron-world-project/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Omikron-World : la passerelle vers Omikron est rétablie">
+  <meta property="og:description" content="Le remake libre et open source d'Omikron: The Nomad Soul, réécrit avec Godot et pensé pour le multijoueur en ligne. Votre âme a été appelée. Y survivrez-vous ?">
+  <meta property="og:image" content="https://de-seingalt.github.io/omikron-world-project/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un œil turquoise dans lequel se reflète la ville d'Omikron">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" as="image" href="assets/img/oeil-2400.webp" media="(min-width: 900px)">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#projet">
+  <span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span>
+</a>
+
+<div class="ribbon">
+  <span data-l="fr">Projet de fans non officiel et open source, non affilié à Quantic Dream ni à ses ayants droit.</span>
+  <span data-l="en">Unofficial, open-source fan project, not affiliated with Quantic Dream or its rights holders.</span>
+</div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top">omikron<span class="sep">-</span>world</a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="#projet"><span data-l="fr">Le projet</span><span data-l="en">Project</span></a></li>
+      <li><a href="#univers"><span data-l="fr">L'univers</span><span data-l="en">World</span></a></li>
+      <li><a href="#avancement"><span data-l="fr">Avancement</span><span data-l="en">Progress</span></a></li>
+      <li><a href="#communaute"><span data-l="fr">Communauté</span><span data-l="en">Community</span></a></li>
+      <li><a class="nav-cta" href="#soutenir"><span data-l="fr">Soutenir</span><span data-l="en">Support</span></a></li>
+    </ul>
+  </nav>
+  <button class="lang" type="button" aria-label="Changer de langue / Switch language">
+    <span data-l="fr">EN</span><span data-l="en">FR</span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="remake-of">
+        <span class="remake-label"><span data-l="fr">La passerelle vers Omikron est rétablie, libre et modernisée.</span><span data-l="en">The gateway to Omikron has been restored: free, open, and modernized.</span></span>
+      </p>
+      <h1 id="hero-title" class="omikron" aria-label="Omikron-World">omikron<span class="sep">-</span>world</h1>
+      <img class="title-img" src="assets/img/titre.webp" alt="Omikron: The Nomad Soul" width="1400" height="521">
+      <p class="tagline">
+        <span data-l="fr">Votre âme a été appelée. La ville d'Omikron vous attend. Y survivrez-vous ?</span>
+        <span data-l="en">Your soul has been summoned. The city of Omikron awaits. Will you survive?</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" data-link="discussions" href="#">
+          <span data-l="fr">Rejoindre la communauté</span><span data-l="en">Join the community</span>
+        </a>
+        <a class="btn" data-link="github" href="#">
+          <span data-l="fr">Voir le code</span><span data-l="en">View the code</span>
+        </a>
+        <a class="btn btn-ghost" href="#soutenir">
+          <span data-l="fr">Soutenir le dev</span><span data-l="en">Support the dev</span>
+        </a>
+      </div>
+
+      <!-- Téléchargements : liens dans CONFIG.downloads (main.js) ou trouvés automatiquement dans la dernière release GitHub -->
+      <div class="downloads">
+        <p class="downloads-label">
+          <span data-l="fr">Télécharger la version de test</span><span data-l="en">Download the test build</span>
+          <span class="dl-version" id="dl-version"></span>
+        </p>
+        <div class="dl-buttons">
+          <a class="dl" data-link="dl-linux" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 9l3 3-3 3M11.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Linux
+          </a>
+          <a class="dl" data-link="dl-windows" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z" fill="currentColor"/></svg>
+            Windows
+          </a>
+          <a class="dl" data-link="dl-android" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0z" fill="currentColor"/><path d="M7 7.5L5.5 5M17 7.5L18.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="13" r="1" fill="#0a0a08"/><circle cx="15" cy="13" r="1" fill="#0a0a08"/></svg>
+            Android
+          </a>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#projet" aria-label="Défiler">↓</a>
+  </section>
+
+  <!-- ============ PROJET ============ -->
+  <section id="projet" class="section">
+    <div class="wrap">
+      <p class="eyebrow">01 · <span data-l="fr">Le projet</span><span data-l="en">The project</span></p>
+      <h2>
+        <span data-l="fr">Faire revivre un jeu culte de 1999, libre et modernisé.</span>
+        <span data-l="en">Bringing a 1999 cult classic back to life, open and modernized.</span>
+      </h2>
+      <div class="lead">
+        <p data-l="fr"><strong>Omikron-World</strong> est un remake du jeu de David Cage : <em>Omikron: The Nomad Soul</em>. Il est entièrement réécrit avec le moteur de jeu open source <a href="https://godotengine.org/" target="_blank" rel="noopener noreferrer">Godot</a>, avec un gameplay repensé pour le multijoueur en ligne et les attentes des joueurs du XXIe siècle. Les graphismes conservent leur cachet low-poly d'origine.</p>
+        <p data-l="en"><strong>Omikron-World</strong> is a remake of David Cage's game <em>Omikron: The Nomad Soul</em>. It is being entirely rewritten with the open-source game engine <a href="https://godotengine.org/" target="_blank" rel="noopener noreferrer">Godot</a>, with gameplay redesigned for online multiplayer and for what 21st-century players expect. The graphics keep their original low-poly charm.</p>
+      </div>
+
+      <div class="cards cards-4">
+        <article class="card">
+          <img class="card-shot zoomable" src="assets/img/wip/projet-godot.webp" alt="Le projet Omikron-World ouvert dans l'éditeur Godot" loading="lazy">
+          <h3><span data-l="fr">Godot : un moteur neuf</span><span data-l="en">Godot: a brand-new engine</span></h3>
+          <p data-l="fr">Le moteur Godot a été choisi parce qu'il est open source, pour son interface conviviale et pour sa compatibilité avec le développement agentique. Il permet de moderniser l'intégralité de l'architecture du jeu.</p>
+          <p data-l="en">Godot was chosen because it is open source, has a user-friendly interface, and works well with agentic development. It lets us modernize the game's entire architecture.</p>
+        </article>
+        <article class="card">
+          <img class="card-shot zoomable" src="assets/img/wip/projet-monde.webp" alt="Plan d'un quartier d'Omikron reconstitué, vu de dessus, avec ses points de passage numérotés" loading="lazy">
+          <h3><span data-l="fr">Un monde revisité</span><span data-l="en">A world revisited</span></h3>
+          <p data-l="fr">Les modèles et textures d'origine de 1999 sont tous retravaillés, mais leur style vintage reste intact. Le travail se concentre sur le gameplay : personnages dynamiques, monde vivant, factions, IA de surveillance, missions variées, multijoueur.</p>
+          <p data-l="en">The original 1999 models and textures are all being reworked, but their vintage style stays intact. The focus is on gameplay: dynamic characters, a living world, factions, surveillance AI, varied missions, and multiplayer.</p>
+        </article>
+        <article class="card">
+          <img class="card-shot zoomable" src="assets/img/wip/projet-en-ligne.webp" alt="Kay'l et Jenna, deux joueurs, dans un appartement d'Omikron" loading="lazy">
+          <h3><span data-l="fr">Omikron en ligne</span><span data-l="en">Omikron online</span></h3>
+          <p data-l="fr">Le jeu est centré sur un serveur jouable en ligne avec d'autres joueurs humains, ou en local contre des PNJ. Une API permettra de brancher vos LLM pour des PNJ au comportement complexe et imprévisible. Un vrai monde vivant.</p>
+          <p data-l="en">The game is built around a server you can play online with other human players, or locally against NPCs. An API will let you plug in your own LLMs for NPCs with complex, unpredictable behavior. A truly living world.</p>
+        </article>
+        <article class="card">
+          <img class="card-shot zoomable" src="assets/img/wip/projet-modding.webp" alt="Une scène d'Omikron ouverte dans Blender : décor, objets et collections modifiables" loading="lazy">
+          <h3><span data-l="fr">Ouvert au modding</span><span data-l="en">Open to modding</span></h3>
+          <p data-l="fr">Personnages, décors, objets, gameplay : tout le contenu pourra être créé, amélioré ou étendu par la communauté. Godot, Blender et des formats ouverts rendent Omikron-World modifiable de bout en bout.</p>
+          <p data-l="en">Characters, environments, items, gameplay: all content can be created, improved, or extended by the community. Godot, Blender, and open formats make Omikron-World moddable from end to end.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIVERS ============ -->
+  <section id="univers" class="section section-dark">
+    <div class="wrap split">
+      <figure class="split-media">
+        <img src="assets/img/cover.webp" alt="Visages des habitants d'Omikron autour d'un œil immense" loading="lazy" width="912" height="1175">
+      </figure>
+      <div class="split-text">
+        <p class="eyebrow">02 · <span data-l="fr">L'univers</span><span data-l="en">The world</span></p>
+        <h2>
+          <span data-l="fr">Une ville sous un dôme, des IA et des âmes qu'on dévore.</span>
+          <span data-l="en">A city under a dome, AIs, and souls being devoured.</span>
+        </h2>
+        <p data-l="fr">Omikron est une mégapole d'un monde parallèle, enfermée sous un dôme de métal et contrôlée par une IA. Via notre <em>logiciel passerelle</em> spécialement conçu, votre âme est aspirée dans le corps d'un personnage qui vit, dort, mange et travaille dans cette ville.</p>
+        <p data-l="en">Omikron is a megacity in a parallel world, sealed beneath a metal dome and controlled by an AI. Through our specially designed <em>gateway software</em>, your soul is drawn into the body of a character who lives, sleeps, eats, and works in this city.</p>
+        <p data-l="fr">Qui sait ce qui vous attend dans ce monde où la corruption n'a d'égale que l'injustice, la violence de la police, les complots destructeurs et démoniaques… Y survivrez-vous ?</p>
+        <p data-l="en">Who knows what awaits you in a world where corruption is matched only by injustice, police brutality, and destructive, demonic conspiracies… Will you survive?</p>
+        <p data-l="fr">Le monde original pensé par David Cage se redécouvre à l'ère du jeu en ligne et des LLM avec une saveur toute différente : loin d'être un simple portage ou une restauration, Omikron-World offre une nouvelle expérience de jeu qui se veut, comme en 1999, résolument avant-gardiste.</p>
+        <p data-l="en">David Cage's original world is rediscovered in the age of online gaming and LLMs, with a whole new flavor: far from being a mere port or restoration, Omikron-World offers a new kind of game that aims to be, just as in 1999, resolutely ahead of its time.</p>
+      </div>
+    </div>
+
+    <div class="wrap split split-reverse">
+      <figure class="split-media split-media-free">
+        <img src="assets/img/boz.webp" alt="Boz, chef des Éveillés, visage bleu et fragments dorés" loading="lazy" width="1072" height="720">
+      </figure>
+      <div class="split-text">
+        <h3 class="h-alt">
+          <span data-l="fr">Les Éveillés, Boz et The Dreamers</span>
+          <span data-l="en">The Awakened, Boz and The Dreamers</span>
+        </h3>
+        <p data-l="fr">Dans l'ombre, les Éveillés résistent, guidés par Boz, un hacker virtualisé prisonnier du réseau. Dans les bars de la ville, le groupe The Dreamers donne des concerts clandestins. La rébellion contre l'ordre établi et les activités culturelles dissidentes sont au cœur de l'identité d'Omikron.</p>
+        <p data-l="en">In the shadows, the Awakened resist, led by Boz, a virtualized hacker trapped inside the network. In the city's bars, the band The Dreamers play underground gigs. Rebellion against the established order and dissident culture lie at the heart of Omikron's identity.</p>
+        <p data-l="fr">Comme Boz dans Omikron, l'équipe derrière Omikron-World lutte aux frontières de la clandestinité pour continuer de faire vivre ce monde virtuel, en toute liberté.</p>
+        <p data-l="en">Like Boz in Omikron, the team behind Omikron-World works on the fringes of the underground to keep this virtual world alive, in complete freedom.</p>
+        <div class="callout">
+          <p data-l="fr">Vous êtes ayant droit d'<em>Omikron: The Nomad Soul</em> ? Nous serions heureux de vous présenter le projet et d'obtenir votre soutien. <a data-link="contact" href="#">Contactez-nous</a>.</p>
+          <p data-l="en">Do you hold rights to <em>Omikron: The Nomad Soul</em>? We'd love to tell you about the project and earn your support. <a data-link="contact" href="#">Get in touch</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POSSÉDER LE JEU ============ -->
+  <section id="original" class="section">
+    <div class="wrap narrow center">
+      <p class="eyebrow">03 · <span data-l="fr">Droit d'auteur</span><span data-l="en">Copyright</span></p>
+      <h2>
+        <span data-l="fr">Jouez en règle : procurez-vous l'original.</span>
+        <span data-l="en">Play by the rules: own the original.</span>
+      </h2>
+      <p data-l="fr">Omikron-World est un hommage et se base sur un jeu qui n'est pas encore passé dans le domaine public. Son concepteur, David Cage, évoque dès 2006 l'idée de rendre le jeu open source, dans un message sur le forum français consacré au jeu, <a href="https://web.archive.org/web/20071016020039/http://www.mayerem.com/topic-1158.html#post76174" target="_blank" rel="noopener noreferrer">« Mayerem »</a>. Ce forum a fermé depuis, mais le jeu n'est toujours pas libre de droits.</p>
+      <p data-l="en">Omikron-World is a tribute, based on a game that has not yet entered the public domain. As early as 2006, its designer David Cage mentioned the idea of making the game open source, in a post on the French fan forum <a href="https://web.archive.org/web/20071016020039/http://www.mayerem.com/topic-1158.html#post76174" target="_blank" rel="noopener noreferrer">“Mayerem”</a>. The forum has since closed, but the game's rights have still not been released.</p>
+      <p data-l="fr">Pour jouer en conformité avec la réglementation, nous vous invitons à posséder une licence d'<em>Omikron: The Nomad Soul</em>. Le jeu est disponible pour quelques euros.</p>
+      <p data-l="en">To play in compliance with the law, we encourage you to own a license of <em>Omikron: The Nomad Soul</em>. It is available for just a few euros.</p>
+      <div class="actions center">
+        <a class="btn store" href="https://store.steampowered.com/app/561770/Omikron_The_Nomad_Soul/" target="_blank" rel="noopener">Steam ↗</a>
+        <a class="btn store" href="https://www.gog.com/game/omikron_the_nomad_soul" target="_blank" rel="noopener">GOG ↗</a>
+      </div>
+      <p data-l="fr"><em>Les développeurs d'Omikron-World déclinent toute responsabilité en cas d'utilisation non conforme de contenus inspirés de données propriétaires.</em></p>
+      <p data-l="en"><em>The Omikron-World developers accept no liability for any non-compliant use of content inspired by proprietary material.</em></p>
+    </div>
+  </section>
+
+  <!-- ============ AVANCEMENT ============ -->
+  <section id="avancement" class="section section-dark">
+    <div class="wrap">
+      <p class="eyebrow">04 · <span data-l="fr">Avancement</span><span data-l="en">Progress</span></p>
+      <h2>
+        <span data-l="fr">Feuille de route</span>
+        <span data-l="en">Roadmap</span>
+      </h2>
+
+      <!-- Statut des phases : is-done / is-current / (rien). Les points clés se remplissent dans assets/js/roadmap.js -->
+      <ol class="roadmap">
+        <li class="is-current">
+          <button class="phase" type="button" data-phase="0" aria-expanded="false" aria-controls="phase-detail">
+            <span class="step">Phase 0</span>
+            <span class="phase-title"><span data-l="fr">Recherche et prototypes</span><span data-l="en">Research &amp; prototypes</span></span>
+            <span class="phase-desc" data-l="fr">Choix techniques, premiers essais de rendu et de déplacement.</span>
+            <span class="phase-desc" data-l="en">Tech choices, first rendering and movement tests.</span>
+            <span class="phase-more"><span data-l="fr">Points clés</span><span data-l="en">Key points</span></span>
+          </button>
+        </li>
+        <li>
+          <button class="phase" type="button" data-phase="1" aria-expanded="false" aria-controls="phase-detail">
+            <span class="step">Phase 1</span>
+            <span class="phase-title"><span data-l="fr">Un quartier jouable</span><span data-l="en">A playable district</span></span>
+            <span class="phase-desc" data-l="fr">Un premier secteur d'Omikron à explorer librement.</span>
+            <span class="phase-desc" data-l="en">A first sector of Omikron to explore freely.</span>
+            <span class="phase-more"><span data-l="fr">Points clés</span><span data-l="en">Key points</span></span>
+          </button>
+        </li>
+        <li>
+          <button class="phase" type="button" data-phase="2" aria-expanded="false" aria-controls="phase-detail">
+            <span class="step">Phase 2</span>
+            <span class="phase-title"><span data-l="fr">Première version livrable</span><span data-l="en">First release</span></span>
+            <span class="phase-desc" data-l="fr">Histoire, enquête, combats et migration des âmes.</span>
+            <span class="phase-desc" data-l="en">Story, investigation, combat, and soul migration.</span>
+            <span class="phase-more"><span data-l="fr">Points clés</span><span data-l="en">Key points</span></span>
+          </button>
+        </li>
+        <li>
+          <button class="phase" type="button" data-phase="3" aria-expanded="false" aria-controls="phase-detail">
+            <span class="step">Phase 3</span>
+            <span class="phase-title"><span data-l="fr">Omikron en ligne</span><span data-l="en">Omikron online</span></span>
+            <span class="phase-desc" data-l="fr">La ville partagée entre joueurs en réseau.</span>
+            <span class="phase-desc" data-l="en">The city shared between players over the network.</span>
+            <span class="phase-more"><span data-l="fr">Points clés</span><span data-l="en">Key points</span></span>
+          </button>
+        </li>
+      </ol>
+
+      <!-- Détail de la phase sélectionnée : contenu dans assets/js/roadmap.js -->
+      <div class="phase-detail" id="phase-detail" aria-live="polite" hidden></div>
+
+      <div class="devlog">
+        <h3 class="h-alt"><span data-l="fr">Derniers changements</span><span data-l="en">Latest changes</span></h3>
+        <ul class="commits" id="commits">
+          <li class="muted">
+            <span data-l="fr">Le journal s'affichera ici dès que le dépôt GitHub sera relié.</span>
+            <span data-l="en">The changelog will appear here once the GitHub repository is linked.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOUTENIR ============ -->
+  <section id="soutenir" class="section support">
+    <div class="wrap split">
+      <div class="split-text">
+        <p class="eyebrow">05 · <span data-l="fr">Soutenir</span><span data-l="en">Support</span></p>
+        <h2>
+          <span data-l="fr">Soutenir les développeurs</span>
+          <span data-l="en">Support the developers</span>
+        </h2>
+        <p data-l="fr">Le jeu restera gratuit. Les dons, via GitHub Sponsors, financent <strong>notre travail de développeurs</strong>. Voici comment nous les utilisons :</p>
+        <p data-l="en">The game will stay free. Donations, through GitHub Sponsors, fund <strong>our work as developers</strong>. Here is how we use them:</p>
+        <ul class="ticks">
+          <li><span data-l="fr">Temps de développement du remake</span><span data-l="en">Development time on the remake</span></li>
+          <li><span data-l="fr">Hébergement et maintenance du site</span><span data-l="en">Website hosting and maintenance</span></li>
+          <li><span data-l="fr">Outils et frais de LLM</span><span data-l="en">Tooling and LLM costs</span></li>
+          <li><span data-l="fr">Plus tard : serveurs du mode en ligne</span><span data-l="en">Later on: online mode servers</span></li>
+        </ul>
+      </div>
+
+      <div class="support-box">
+        <p class="goal-label">
+          <span data-l="fr">Objectif mensuel</span><span data-l="en">Monthly goal</span>
+        </p>
+        <div class="goal" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="goal-bar"></div>
+        </div>
+        <p class="goal-figures"><strong id="goal-current">0 €</strong> / <span id="goal-target">–</span></p>
+        <a class="btn btn-primary btn-wide" data-link="sponsors" href="#">
+          ♥ <span data-l="fr">Devenir sponsor</span><span data-l="en">Become a sponsor</span>
+        </a>
+        <p class="small muted" data-l="fr">Un don ponctuel ou mensuel, à partir de 1 $.</p>
+        <p class="small muted" data-l="en">One-time or monthly, from $1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTRIBUER / COMMUNAUTÉ ============ -->
+  <section id="communaute" class="section section-dark">
+    <div class="wrap">
+      <p class="eyebrow">06 · <span data-l="fr">Communauté</span><span data-l="en">Community</span></p>
+      <h2>
+        <span data-l="fr">Les âmes nomades se rassemblent.</span>
+        <span data-l="en">Nomad souls, gather.</span>
+      </h2>
+      <p class="lead" data-l="fr">Joueurs nostalgiques, curieux, développeurs, artistes 3D, traducteurs, testeurs : il y a une place pour vous.</p>
+      <p class="lead" data-l="en">Nostalgic players, newcomers, developers, 3D artists, translators, testers: there's room for you.</p>
+
+      <div class="cards cards-4">
+        <a class="card card-link" data-link="discussions" href="#">
+          <h3>Discussions</h3>
+          <p data-l="fr">Le forum du projet sur GitHub : discuter, partager vos souvenirs, poser vos questions, suivre le développement.</p>
+          <p data-l="en">The project forum on GitHub: chat, share memories, ask questions, and follow development.</p>
+        </a>
+        <a class="card card-link" data-link="github" href="#">
+          <h3>GitHub</h3>
+          <p data-l="fr">Lire le code, ouvrir une issue, proposer une contribution.</p>
+          <p data-l="en">Read the code, open an issue, send a contribution.</p>
+        </a>
+        <a class="card card-link" data-link="issues" href="#">
+          <h3><span data-l="fr">Tester</span><span data-l="en">Playtest</span></h3>
+          <p data-l="fr">Essayer les versions de test et remonter les bugs.</p>
+          <p data-l="en">Try test builds and report bugs.</p>
+        </a>
+        <a class="card card-link" data-link="discussions" href="#">
+          <h3><span data-l="fr">Créer et modder</span><span data-l="en">Create and mod</span></h3>
+          <p data-l="fr">Modélisation, textures, musique, traduction : rejoignez l'équipe, ou créez vos propres mods et partagez-les dans les Discussions.</p>
+          <p data-l="en">Modeling, textures, music, translation: join the crew, or make your own mods and share them in Discussions.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">07 · FAQ</p>
+      <h2><span data-l="fr">Questions fréquentes</span><span data-l="en">Frequently asked questions</span></h2>
+
+      <details>
+        <summary><span data-l="fr">Est-ce un projet officiel ?</span><span data-l="en">Is this an official project?</span></summary>
+        <p data-l="fr">Non. C'est un projet de fans, non affilié à Quantic Dream ni à ses ayants droit. Si le projet gagne en visibilité, une autorisation officielle sera demandée.</p>
+        <p data-l="en">No. It's a fan project, not affiliated with Quantic Dream or its rights holders. Should the project gain visibility, official permission will be requested.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">Le jeu sera-t-il payant ?</span><span data-l="en">Will the game cost money?</span></summary>
+        <p data-l="fr">Non. Le jeu sera toujours gratuit et libre. N'importe qui pourra le télécharger pour y jouer, héberger un serveur ou le modifier.</p>
+        <p data-l="en">No. The game will always be free and open. Anyone will be able to download it to play, host a server, or modify it.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">Pourra-t-on modder le jeu ?</span><span data-l="en">Can the game be modded?</span></summary>
+        <p data-l="fr">Oui, c'est l'une des ambitions du projet. Personnages, décors, objets et gameplay pourront être créés, améliorés ou étendus par la communauté. Le code et les formats étant ouverts, rien n'est verrouillé. Voir <a href="#projet">Le projet</a>.</p>
+        <p data-l="en">Yes, it's one of the project's goals. Characters, environments, items, and gameplay can be created, improved, or extended by the community. With open code and open formats, nothing is locked down. See <a href="#projet">The project</a>.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">Faut-il posséder le jeu original ?</span><span data-l="en">Do I need the original game?</span></summary>
+        <p data-l="fr">Nous vous y encourageons vivement, pour jouer en conformité avec la réglementation. Tant que le jeu n'est pas libéré, vous n'êtes pas censé écouter ses morceaux de musique ni voir ses graphismes propriétaires sans l'acheter. Le jeu est disponible sur Steam et GOG.</p>
+        <p data-l="en">We strongly encourage it, to play in compliance with the law. Until the game is freed, you're not supposed to listen to its music or look at its proprietary graphics without buying it. The game is available on Steam and GOG.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">Le code d'origine est-il réutilisé ?</span><span data-l="en">Is the original code reused?</span></summary>
+        <p data-l="fr">Non. Tout est réécrit, et les visuels inspirés de l'original sont fortement retravaillés.</p>
+        <p data-l="en">No. Everything is rewritten, and visuals inspired by the original are heavily reworked.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">Le remake est-il généré par IA ?</span><span data-l="en">Is the remake AI-generated?</span></summary>
+        <p data-l="fr">Oui et non. L'équipe derrière le projet utilise des LLM pour effectuer une grande partie du codage, mais tous les choix artistiques et conceptuels sont réalisés par des humains. Ce projet n'aurait probablement jamais vu le jour sans LLM.</p>
+        <p data-l="en">Yes and no. The team behind the project uses LLMs for a large part of the coding, but every artistic and design decision is made by humans. This project would probably never have seen the light of day without LLMs.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">À quoi servent les dons ?</span><span data-l="en">What are donations used for?</span></summary>
+        <p data-l="fr">À financer le temps de développement, l'hébergement du site et les frais d'outils et de LLM. Voir la section <a href="#soutenir">Soutenir</a>.</p>
+        <p data-l="en">They fund development time, website hosting, and tooling and LLM costs. See the <a href="#soutenir">Support</a> section.</p>
+      </details>
+      <details>
+        <summary><span data-l="fr">Quand sortira-t-il ?</span><span data-l="en">When will it be released?</span></summary>
+        <p data-l="fr">Quand il sera prêt. Suivez la feuille de route et les Discussions GitHub pour les versions de test.</p>
+        <p data-l="en">When it's ready. Follow the roadmap and GitHub Discussions for test builds.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="brand">omikron<span class="sep">-</span>world</p>
+    <p data-l="fr">Projet de fans non officiel et open source. <em>Omikron: The Nomad Soul</em> © Quantic Dream. Les noms, personnages et visuels d'origine appartiennent à leurs ayants droit respectifs. Les visuels de ce site sont des retouches réalisées à partir des œuvres originales, sans usage commercial.</p>
+    <p data-l="en">Unofficial, open-source fan project. <em>Omikron: The Nomad Soul</em> © Quantic Dream. Original names, characters, and visuals belong to their respective rights holders. Visuals on this site are edits of the original works, used non-commercially.</p>
+    <p class="footer-links">
+      <a href="mentions-legales.html"><span data-l="fr">Mentions légales</span><span data-l="en">Legal notice</span></a>
+      · <a data-link="github" href="#">GitHub</a>
+      · <a data-link="discussions" href="#">Discussions</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Visionneuse plein écran des captures -->
+<dialog class="lightbox" id="lightbox" aria-label="Capture en pleine résolution">
+  <img alt="">
+  <button class="lightbox-close" type="button" aria-label="Fermer / Close">×</button>
+</dialog>
+
+<script src="assets/js/roadmap.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
